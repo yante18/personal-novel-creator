@@ -218,3 +218,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ===== 本项目追加 =====
+# 数据和模型（不要上传大文件）
+data/raw/
+data/processed/corpus_clean.txt
+checkpoints/
+*.pth
+*.bin
+
+# 爬取数据（体积大且属于第三方内容，不入库）
+scrapy01/hongloumeng.txt
+scrapy01/chapters.json
