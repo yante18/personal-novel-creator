@@ -18,3 +18,7 @@ checkpoints/
 
 # jupyter
 .ipynb_checkpoints
+
+# 爬取数据（体积大且属于第三方内容，不入库）
+scrapy01/hongloumeng.txt
+scrapy01/chapters.json

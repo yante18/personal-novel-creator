@@ -59,7 +59,7 @@ DOWNLOAD_DELAY = 1
 # Configure item pipelines
 # See https://docs.scrapy.org/en/latest/topics/item-pipeline.html
 ITEM_PIPELINES = {
-   "scrapy01.pipelines.XiaoshuoPipeline": 300,
+   "scrapy01.pipelines.HongloumengPipeline": 300,
 }
 
 # Enable and configure the AutoThrottle extension (disabled by default)

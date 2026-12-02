@@ -2,20 +2,24 @@ import json
 from collections import Counter
 import re
 import random
+from pathlib import Path
 
 # 配置
-CORPUS_PATH = "dp1.txt"
+# 爬虫把正文写在 scrapy01/ 下，这里指向它；若改成 "hongloumeng.txt" 会 FileNotFoundError
+CORPUS_PATH = "scrapy01/hongloumeng.txt"
 VOCAB_OUT = "vocab.json"
 IDX2CHAR_OUT = "idx2char.json"
 META_OUT = "vocab_meta.json"
-MIN_FREQ = 2
+# 87 万字语料下 min_freq=2 会丢掉只出现一次的生僻字（琮、珩、钏…），字符级任务没必要压词表，改 1
+MIN_FREQ = 1
 SEED = 42
 # 特殊标记：填充、未知、句子开始、句子结束(EOP)
 SPECIAL_TOKENS = ["<pad>", "<unk>", "<bos>", "<eos>"]
 random.seed(SEED)
 
+
 def load_and_clean_corpus(file_path):
-    """读取小说文本，清洗：空行、章节标题过滤"""
+    """读取小说文本，清洗：空行、章节标题、网站简介"""
     with open(file_path, "r", encoding="utf-8") as f:
         all_lines = []
         for line in f:
@@ -23,8 +27,12 @@ def load_and_clean_corpus(file_path):
             # 跳过空行
             if not line:
                 continue
-            # 跳过章节标题：第x章
-            if re.match(r"^第\d+章", line):
+            # 跳过章节标题：pipeline 写成 "===== 第X回 …… ====="，
+            # 原来的 re.match(r"^第\d+回", line) 对中文数字加前缀的写法一条都匹配不到
+            if line.startswith("====="):
+                continue
+            # 跳过网站自动生成的【简介】行：那是 AI 摘要，不是曹雪芹原文，混进来会污染语言模型
+            if line.startswith("【简介】"):
                 continue
             all_lines.append(line)
     # 直接拼接，不额外增加空格
